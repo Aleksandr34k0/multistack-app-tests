@@ -47,4 +47,15 @@ public class RegistrationTests {
         closeWebDriver();
     }
 
+    @Test
+    void emptiPassTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/register");
+        $("[data-testid='register-login-input']").setValue("user1");
+        $("[data-testid='register-password-input']").setValue("");
+        $("[data-testid='confirm-password-input']").setValue("").pressEnter();
+        $("[data-testid='register-error-message']").shouldHave(text("Password is required (minimum 6 characters)"));
+
+        closeWebDriver();
+    }
+
 }
