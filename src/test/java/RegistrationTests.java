@@ -38,6 +38,15 @@ public class RegistrationTests extends TestBase{
     }
 
     @Test
+    void longLoginTest() {
+        open("/register");
+        $("[data-testid='register-login-input']").setValue("UserUserUserUserUserUserUserUserUserUserUserUserUserUserUserUserUserUserUser");
+        $("[data-testid='register-password-input']").setValue("user1447");
+        $("[data-testid='confirm-password-input']").setValue("user1447").pressEnter();
+        $("[data-testid='register-error-message']").shouldHave(text("username размер должен находиться в диапазоне от 3 до 64"));
+    }
+
+    @Test
     void wrongPassMin6CharactersTest() {
         open("/register");
         $("[data-testid='register-login-input']").setValue("user1");
