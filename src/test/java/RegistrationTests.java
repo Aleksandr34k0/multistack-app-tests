@@ -14,34 +14,37 @@ public class RegistrationTests {
     }
 
     @Test
-    void successfulLoginTest() {
+    void registrationTest() {
         open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/register");
-        $("[id='login-input']").setValue("user1");
-        $("[id='password-input']").setValue("password1").pressEnter();
-        $("[id='welcome-message']").shouldHave(text("Welcome, user1!"));
+        $("[data-testid='register-login-input']").setValue("user1");
+        $("[data-testid='register-password-input']").setValue("user1447");
+        $("[data-testid='confirm-password-input']").setValue("user1447").pressEnter();
+        $("[data-testid='register-error-message']").shouldHave(text("Username already taken"));
 
-        closeWebDriver();
-
-    }
-
-    @Test
-    void vrongPasswordTest(){
-        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
-        $("[id='login-input']").setValue("user1");
-        $("[id='password-input']").setValue("password1151").pressEnter();
-        $("[id='error-message']").shouldHave(text("Wrong login or password"));
 
         closeWebDriver();
     }
 
     @Test
-    void vrongLoginTest(){
-        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
-        $("[id='login-input']").setValue("user184");
-        $("[id='password-input']").setValue("password1").pressEnter();
-        $("[id='error-message']").shouldHave(text("Wrong login or password"));
+    void wrongPassMin6CharactersTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/register");
+        $("[data-testid='register-login-input']").setValue("user1");
+        $("[data-testid='register-password-input']").setValue("pass1");
+        $("[data-testid='confirm-password-input']").setValue("pass1").pressEnter();
+        $("[data-testid='register-error-message']").shouldHave(text("Password must be at least 6 characters"));
 
         closeWebDriver();
     }
+
+    @Test
+    void wrongPassNotMatchTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/register");
+        $("[data-testid='register-login-input']").setValue("user1");
+        $("[data-testid='register-password-input']").setValue("pass12");
+        $("[data-testid='confirm-password-input']").setValue("pass13").pressEnter();
+        $("[data-testid='register-error-message']").shouldHave(text("Passwords do not match"));
+
+        closeWebDriver();
+    }
+
 }
-

@@ -24,7 +24,7 @@ public class LoginTests {
     }
 
     @Test
-    void vrongPasswordTest(){
+    void wrongPasswordTest(){
         open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
         $("[id='login-input']").setValue("user1");
         $("[id='password-input']").setValue("password1151").pressEnter();
@@ -34,7 +34,7 @@ public class LoginTests {
     }
 
     @Test
-    void vrongLoginTest(){
+    void wrongLoginTest(){
         open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
         $("[id='login-input']").setValue("user184");
         $("[id='password-input']").setValue("password1").pressEnter();
