@@ -22,5 +22,21 @@ public class LoginTests {
         $("[id='welcome-message']").shouldHave(text("Welcome, user1!"));
 
     }
+
+    @Test
+    void vrongPasswordTest(){
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+        $("[id='login-input']").setValue("user1");
+        $("[id='password-input']").setValue("password1151").pressEnter();
+        $("[id='error-message']").shouldHave(text("Wrong login or password"));
+    }
+
+    @Test
+    void vrongLoginTest(){
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+        $("[id='login-input']").setValue("user184");
+        $("[id='password-input']").setValue("password1").pressEnter();
+        $("[id='error-message']").shouldHave(text("Wrong login or password"));
+    }
 }
 
