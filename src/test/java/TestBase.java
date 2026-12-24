@@ -9,7 +9,7 @@ public class TestBase {
 
     @BeforeAll
    public static void beforeAll() {
-        Configuration.holdBrowserOpen = true;
+       // Configuration.holdBrowserOpen = true;
         Configuration.baseUrl = "https://autotests.ai/stack/backend-java-spring/frontend-typescript-react";
     }
 
